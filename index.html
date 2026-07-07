@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Луиза Мкоян — Визитка</title>
+    
+    <!-- Подключаем шрифт для строгого стиля -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ——— Базовые сбросы и переменные ——— */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --burgundy: #6A1B2A;        /* основной бардовый */
+            --burgundy-light: #8F2A3F;   /* светлее для акцентов */
+            --burgundy-dark: #4A1220;    /* тёмный бардовый */
+            --gold: #B8944A;             /* сдержанный золотой акцент */
+            --white: #FFFFFF;
+            --off-white: #F9F6F3;
+            --gray: #4A4A4A;
+            --light-gray: #E8E2DD;
+            --shadow: 0 8px 30px rgba(106, 27, 42, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--off-white);
+            color: #1E1E1E;
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* ——— Карточка-визитка ——— */
+        .card {
+            max-width: 1100px;
+            width: 100%;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border-top: 8px solid var(--burgundy);
+            padding: 50px 55px 45px;
+            transition: all 0.2s;
+        }
+
+        @media (max-width: 700px) {
+            .card {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ——— Верхняя планка с названием форума ——— */
+        .forum-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--burgundy);
+            margin-bottom: 28px;
+        }
+
+        .forum-badge__text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--burgundy);
+        }
+
+        .forum-badge__text span {
+            background: var(--burgundy);
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+
+        .forum-badge__date {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--gray);
+            background: var(--light-gray);
+            padding: 5px 16px;
+            border-radius: 30px;
+        }
+
+        /* ——— Шапка с именем и ролью ——— */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .header__left h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--burgundy-dark);
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .header__left .subtitle {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--burgundy);
+            margin-top: 4px;
+        }
+
+        .header__right {
+            text-align: right;
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.7;
+            background: var(--off-white);
+            padding: 12px 20px;
+            border-radius: 16px;
+            border-left: 4px solid var(--burgundy);
+        }
+
+        .header__right a {
+            color: var(--burgundy);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .header__right a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .header__left h1 {
+                font-size: 2.2rem;
+            }
+            .header__right {
+                text-align: left;
+                width: 100%;
+            }
+        }
+
+        /* ——— Сетка для основной информации ——— */
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 32px;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 800px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* ——— Блоки ——— */
+        .block {
+            margin-bottom: 28px;
+        }
+
+        .block__title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--burgundy);
+            border-bottom: 2px solid var(--burgundy);
+            padding-bottom: 6px;
+            margin-bottom: 16px;
+        }
+
+        .block__title--gold {
+            border-bottom-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .block p,
+        .block li {
+            font-size: 0.95rem;
+            color: #2A2A2A;
+        }
+
+        .block ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .block ul li {
+            padding: 5px 0 5px 24px;
+            position: relative;
+        }
+
+        .block ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: var(--burgundy);
+            font-weight: 700;
+        }
+
+        /* ——— Компетенции (сетка) ——— */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 18px;
+        }
+
+        @media (max-width: 450px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .skills-grid__item {
+            font-size: 0.9rem;
+            padding: 4px 0 4px 20px;
+            position: relative;
+        }
+
+        .skills-grid__item::before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: var(--burgundy);
+            font-size: 0.6rem;
+            top: 7px;
+        }
+
+        .skills-grid__item strong {
+            font-weight: 600;
+            color: var(--burgundy-dark);
+        }
+
+        /* ——— Список достижений с датами ——— */
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px solid #f0ebe6;
+            font-size: 0.9rem;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-item__date {
+            min-width: 70px;
+            font-weight: 600;
+            color: var(--burgundy);
+            font-size: 0.8rem;
+        }
+
+        .timeline-item__text {
+            color: #2A2A2A;
+        }
+
+        .timeline-item__text .badge {
+            background: var(--burgundy);
+            color: var(--white);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0 8px;
+            border-radius: 20px;
+            margin-left: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .timeline-item__text .badge--org {
+            background: var(--gold);
+        }
+
+        /* ——— Опыт работы ——— */
+        .exp-item {
+            margin-bottom: 18px;
+        }
+
+        .exp-item__head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            font-weight: 600;
+            color: var(--burgundy-dark);
+            font-size: 0.95rem;
+        }
+
+        .exp-item__head .company {
+            color: var(--burgundy);
+        }
+
+        .exp-item__head .period {
+            font-weight: 400;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .exp-item__desc {
+            font-size: 0.9rem;
+            color: #333;
+            padding-left: 6px;
+        }
+
+        .exp-item__desc ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 2px;
+        }
+
+        .exp-item__desc ul li {
+            padding: 2px 0 2px 18px;
+            position: relative;
+            font-size: 0.88rem;
+        }
+
+        .exp-item__desc ul li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--burgundy);
+        }
+
+        .exp-item__achievement {
+            background: var(--off-white);
+            padding: 8px 14px;
+            border-radius: 12px;
+            margin-top: 6px;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--gold);
+            color: #2A2A2A;
+        }
+
+        /* ——— Мотивационная вставка ——— */
+        .motivation {
+            background: var(--off-white);
+            padding: 20px 24px;
+            border-radius: 16px;
+            border-left: 6px solid var(--burgundy);
+            margin: 18px 0 8px;
+            font-size: 0.95rem;
+            color: #1E1E1E;
+        }
+
+        .motivation strong {
+            color: var(--burgundy-dark);
+        }
+
+        /* ——— Футер ——— */
+        .footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light-gray);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .footer__tag {
+            background: var(--burgundy);
+            color: var(--white);
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ——— Адаптив для мелких экранов ——— */
+        @media (max-width: 500px) {
+            .forum-badge {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header__right {
+                font-size: 0.8rem;
+                padding: 10px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <!-- Планка форума -->
+        <div class="forum-badge">
+            <div class="forum-badge__text">
+                🏛️ Фонд Горчакова <span>Школа по Латинской Америке — 2026</span>
+            </div>
+            <div class="forum-badge__date">Волгоград • 24–28 августа</div>
+        </div>
+
+        <!-- Шапка -->
+        <div class="header">
+            <div class="header__left">
+                <h1>Луиза Мкоян</h1>
+                <div class="subtitle">Финансовый аналитик · Управление проектами</div>
+            </div>
+            <div class="header__right">
+                📍 Москва &nbsp;|&nbsp; 🎂 16.06.2007<br />
+                📞 <a href="tel:+79135813399">+7 (913) 581-33-99</a><br />
+                ✉️ <a href="mailto:Mkoyan07@inbox.ru">Mkoyan07@inbox.ru</a>
+            </div>
+        </div>
+
+        <!-- Основная сетка -->
+        <div class="grid-2col">
+
+            <!-- ЛЕВАЯ КОЛОНКА -->
+            <div>
+
+                <!-- Образование -->
+                <div class="block">
+                    <div class="block__title">Образование</div>
+                    <p style="font-weight:600; color:var(--burgundy-dark);">РАНХиГС (Президентская академия)</p>
+                    <p style="font-size:0.9rem;">Факультет государственного управления экономикой<br />
+                    <strong>Направление:</strong> финансовый контроль и государственный аудит<br />
+                    <span style="color:var(--gray);">1-й курс</span></p>
+                </div>
+
+                <!-- Ключевые компетенции -->
+                <div class="block">
+                    <div class="block__title">Ключевые компетенции</div>
+                    <div class="skills-grid">
+                        <div class="skills-grid__item"><strong>Финансовый учёт</strong> — отчётность, KPI, касса</div>
+                        <div class="skills-grid__item"><strong>Аналитика данных</strong> — Excel, Google Таблицы</div>
+                        <div class="skills-grid__item"><strong>Оптимизация</strong> — сокращение времени на отчётность на 20–30%</div>
+                        <div class="skills-grid__item"><strong>Управление командой</strong> — 25+ чел., постановка задач</div>
+                        <div class="skills-grid__item"><strong>Коммерческие презентации</strong> — переговоры, визуализация</div>
+                        <div class="skills-grid__item"><strong>Кросс-селлинг</strong> — рост выручки до +25%</div>
+                    </div>
+                </div>
+
+                <!-- Лидерский опыт -->
+                <div class="block">
+                    <div class="block__title">Лидерский опыт</div>
+                    <p style="font-weight:600; color:var(--burgundy-dark);">Президент школы</p>
+                    <p style="font-size:0.9rem;">09.2023 – 05.2024</p>
+                    <ul>
+                        <li>Координация команды <strong>25+ человек</strong> (5 министров, 20 помощников)</li>
+                        <li>Организация <strong>10+ мероприятий</strong> с участием &gt;80% учащихся</li>
+                        <li>Реализация <strong>3 социальных проектов</strong> с поддержкой на городском уровне</li>
+                    </ul>
+                </div>
+
+                <!-- Мотивация -->
+                <div class="motivation">
+                    <strong>Для «Школы по Латинской Америке — 2026»:</strong><br />
+                    Интерес к международной экономике и финансовому анализу, опыт управления проектами и участия в крупных форумах позволяют мне эффективно работать в мультикультурной среде. Готова углубить знания о торгово-экономическом взаимодействии России и стран Латинской Америки и внести вклад в профессиональный диалог.
+                </div>
+
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА -->
+            <div>
+
+                <!-- Опыт работы -->
+                <div class="block">
+                    <div class="block__title">Опыт работы</div>
+
+                    <div class="exp-item">
+                        <div class="exp-item__head">
+                            <span class="company">TESLER</span>
+                            <span class="period">05.2024 – 08.2025</span>
+                        </div>
+                        <div style="font-size:0.9rem; font-weight:500; color:var(--burgundy);">Администратор</div>
+                        <div class="exp-item__desc">
+                            <ul>
+                                <li>Учёт продаж, кассовая дисциплина, отчётность</li>
+                                <li>Оптимизация графика мастеров</li>
+                            </ul>
+                            <div class="exp-item__achievement">
+                                🏆 Рекорд по продажам: +40% к плану · Внедрила систему учёта → сокращение отчётности на 30%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-item__head">
+                            <span class="company">VG fashion room</span>
+                            <span class="period">01.2023 – 06.2024</span>
+                        </div>
+                        <div style="font-size:0.9rem; font-weight:500; color:var(--burgundy);">Консультант по стилю и продажам</div>
+                        <div class="exp-item__desc">
+                            <ul>
+                                <li>Персональный подбор образов, работа с возражениями</li>
+                                <li>Анализ предпочтений ЦА</li>
+                            </ul>
+                            <div class="exp-item__achievement">
+                                🏆 Рекорд зимней коллекции · Кросс-селлинг → +25% выручки на аксессуарах
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="exp-item">
+                        <div class="exp-item__head">
+                            <span class="company">ООО «Арт-строй»</span>
+                            <span class="period">08.2023 – 11.2023</span>
+                        </div>
+                        <div style="font-size:0.9rem; font-weight:500; color:var(--burgundy);">Бизнес-ассистент (удалённо)</div>
+                        <div class="exp-item__desc">
+                            <ul>
+                                <li>Подбор бригадиров, холодные звонки</li>
+                                <li>Ведение документации, коммерческие презентации</li>
+                            </ul>
+                            <div class="exp-item__achievement">
+                                🏆 3 объекта под ключ · Шаблоны презентаций → ускорение на 20%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Участие в форумах и событиях -->
+                <div class="block">
+                    <div class="block__title block__title--gold">Участие в форумах и конкурсах</div>
+                    
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">19.09.2025</span>
+                        <span class="timeline-item__text">Открытый диалог с В. Верхошинским <span class="badge">участник</span></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">17.10.2025</span>
+                        <span class="timeline-item__text">Российская энергетическая неделя (Росконгресс) <span class="badge">участник</span></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">15.12.2025</span>
+                        <span class="timeline-item__text">Форум университетской социологии <span class="badge">участник</span></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">23.01.2026</span>
+                        <span class="timeline-item__text">Форум «Знание.Государство» <span class="badge">участник</span></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">25.01.2026</span>
+                        <span class="timeline-item__text">День единого студенчества (Росмолодёжь, Твой Ход) <span class="badge">участник</span></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">01.03.2026</span>
+                        <span class="timeline-item__text">Шахматный турнир им. В.И. Долгих <span class="badge">участник</span></span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-item__date">Март 2026</span>
+                        <span class="timeline-item__text">Форум семейных династий <span class="badge badge--org">организатор</span></span>
+                    </div>
+                    <div class="timeline-item" style="border-bottom: none; padding-top:8px;">
+                        <span class="timeline-item__date"></span>
+                        <span class="timeline-item__text" style="font-weight:500; color:var(--burgundy-dark);">
+                            ⭐ Финалист «Лучший студент» — Премия «Главбух года» 2025<br />
+                            ⭐ Участник премии «ШУМ», трека «Открываю» (Твой Ход), кейс-чемпионата «Я в деле»<br />
+                            ⭐ Курс «Код лидера» от Госстарт
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /Правая колонка -->
+
+        </div>
+        <!-- /Сетка -->
+
+        <!-- Футер -->
+        <div class="footer">
+            <span>© 2026 Луиза Мкоян · Визитка для Фонда Горчакова</span>
+            <span class="footer__tag">#ШколаЛА2026</span>
+        </div>
+
+    </div>
+    <!-- /Карточка -->
+
+</body>
+</html>
